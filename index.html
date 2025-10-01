@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>账号服务与购买咨询</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义主题 - 采用GitHub风格的配色 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2eaadc',
+                        secondary: '#34d399',
+                        dark: '#1f2937',
+                        light: '#f9fafb',
+                        accent: '#6366f1'
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-transition {
+                @apply transition-all duration-200 ease-in-out;
+            }
+        }
+    </style>
+    
+    <style>
+        /* 点击波纹效果 */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.5s linear;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        @keyframes ripple {
+            to {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+        
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 渐入动画 */
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 bg-white shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-key text-primary text-2xl"></i>
+                <h1 class="text-xl font-semibold">账号服务</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#accounts" class="text-gray-600 hover:text-primary ripple py-2">账号类型</a>
+                <a href="#purchase" class="text-gray-600 hover:text-primary ripple py-2">购买流程</a>
+                <a href="#consult" class="text-gray-600 hover:text-primary ripple py-2">咨询方式</a>
+            </nav>
+            <button class="md:hidden text-gray-600 ripple" id="menuToggle">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#accounts" class="text-gray-600 hover:text-primary py-2 ripple">账号类型</a>
+                <a href="#purchase" class="text-gray-600 hover:text-primary py-2 ripple">购买流程</a>
+                <a href="#consult" class="text-gray-600 hover:text-primary py-2 ripple">咨询方式</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="bg-gradient-to-r from-dark to-gray-800 text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 fade-in">专业账号服务</h2>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto text-gray-200 mb-8 fade-in" style="animation-delay: 0.1s">
+                {拥有R0 完美 5E各CSGO平台账号供您选择}
+            </p>
+            <a href="#accounts" class="inline-block bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-md ripple card-transition">
+                查看账号类型
+            </a>
+        </div>
+    </section>
+
+    <!-- 账号类型 -->
+    <section id="accounts" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-12">账号类型</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- 完美账号 -->
+                <div class="border border-gray-200 rounded-lg p-6 shadow-sm hover:shadow-md card-transition ripple">
+                    <div class="text-center mb-4">
+                        <i class="fa fa-user text-4xl text-primary mb-2"></i>
+                        <h3 class="text-xl font-semibold">基础账号</h3>
+                    </div>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-2"></i>
+                            <span>新手号（带改名卡）</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-2"></i>
+                            <span>老手号</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-2"></i>
+                            <span>段位号D-A</span>
+                        </li>
+                    </ul>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold mb-4">¥?<span class="text-sm font-normal text-gray-500"></span></p>
+                        <a href="#consult" class="text-primary hover:text-primary/80 inline-block card-transition">了解详情</a>
+                    </div>
+                </div>
+                
+                <!-- R0-->
+                <div class="border border-primary rounded-lg p-6 shadow-md hover:shadow-lg card-transition ripple bg-blue-50 relative">
+                    <div class="absolute top-0 right-0 bg-primary text-white text-xs px-3 py-1 rounded-bl-md">
+                        推荐
+                    </div>
+                    <div class="text-center mb-4">
+                        <i class="fa fa-user-plus text-4xl text-primary mb-2"></i>
+                        <h3 class="text-xl font-semibold">R0</h3>
+                    </div>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-2"></i>
+                            <span>拥有CS2 CSGO的平台</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-2"></i>
+                            <span>全皮肤</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-2"></i>
+                            <span>自定义音乐盒</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-2"></i>
+                            <span>价格实惠 送辅助!</span>
+                        </li>
+                    </ul>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold mb-4">¥12<span class="text-sm font-normal text-gray-500"></span></p>
+                        <a href="#consult" class="text-primary hover:text-primary/80 inline-block card-transition">了解详情</a>
+                    </div>
+                </div>
+                
+                <!-- 5E -->
+                <div class="border border-gray-200 rounded-lg p-6 shadow-sm hover:shadow-md card-transition ripple">
+                    <div class="text-center mb-4">
+                        <i class="fa fa-building text-4xl text-primary mb-2"></i>
+                        <h3 class="text-xl font-semibold">5E</h3>
+                    </div>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-2"></i>
+                            <span>高级平台</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-2"></i>
+                            <span>DANK1NG和JEE也在玩</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-2"></i>
+                            <span>新手 老手</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-secondary mt-1 mr-2"></i>
+                            <span>段位账号D-?</span>
+                        </li>
+                    </ul>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold mb-4">定制价格</p>
+                        <a href="#consult" class="text-primary hover:text-primary/80 inline-block card-transition">联系我们</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 购买流程 -->
+    <section id="purchase" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-12">购买流程</h2>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="relative">
+                    <!-- 连接线 -->
+                    <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+                    
+                    <!-- 步骤1 -->
+                    <div class="relative pl-12 pb-10">
+                        <div class="absolute left-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center ripple">
+                            1
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">选择账号类型</h3>
+                        <p class="text-gray-600">根据您的需求选择适合的账号类型，完美适合炸鱼，R0适合开科技，5E适合炸鱼。</p>
+                    </div>
+                    
+                    <!-- 步骤2 -->
+                    <div class="relative pl-12 pb-10">
+                        <div class="absolute left-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center ripple">
+                            2
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">联系咨询</h3>
+                        <p class="text-gray-600">通过表单或提供的联系方式与我们取得联系，说明您的需求和选择的账号类型。</p>
+                    </div>
+                    
+                    <!-- 步骤3 -->
+                    <div class="relative pl-12 pb-10">
+                        <div class="absolute left-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center ripple">
+                            3
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">确认与支付</h3>
+                        <p class="text-gray-600">我们会与您确认订单详情，提供支付方式，完成支付后我们将尽快为您开通账号。</p>
+                    </div>
+                    
+                    <!-- 步骤4 -->
+                    <div class="relative pl-12">
+                        <div class="absolute left-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center ripple">
+                            4
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">开始使用</h3>
+                        <p class="text-gray-600">收到账号信息后，您可以按照提供的指南登录并开始使用各项功能。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 咨询方式 -->
+    <section id="consult" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-12">咨询与联系</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- 联系信息 -->
+                <div class="flex flex-col justify-center">
+                    <h3 class="text-xl font-semibold mb-6">联系方式</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4 ripple">
+                                <i class="fa fa-envelope text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">电子邮件</h4>
+                                <p class="text-gray-600">1972929486@qq.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4 ripple">
+                                <i class="fa fa-comments text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">在线客服</h4>
+                                <p class="text-gray-600">工作日 9:00-23:00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4 ripple">
+                                <i class="fa fa-github text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">QQ</h4>
+                                <p class="text-gray-600">1972929486</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold mb-4">常见问题</h3>
+                        <div class="space-y-2">
+                            <a href="#" class="text-primary hover:underline flex items-center ripple py-1">
+                                <i class="fa fa-angle-right mr-2"></i>
+                                账号可以退款吗？
+                            </a>
+                            <a href="#" class="text-primary hover:underline flex items-center ripple py-1">
+                                <i class="fa fa-angle-right mr-2"></i>
+                                如何更换账号类型？
+                            </a>
+                            <a href="#" class="text-primary hover:underline flex items-center ripple py-1">
+                                <i class="fa fa-angle-right mr-2"></i>
+                                账号有效期是多久？
+                            </a>
+                            <a href="#" class="text-primary hover:underline flex items-center ripple py-1">
+                                <i class="fa fa-angle-right mr-2"></i>
+                                忘记密码如何找回？
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 咨询表单 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-6">发送咨询</h3>
+                    
+                    <form id="consultForm" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">姓名</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary ripple" required>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">邮箱</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary ripple" required>
+                        </div>
+                        
+                        <div>
+                            <label for="accountType" class="block text-sm font-medium text-gray-700 mb-1">感兴趣的账号类型</label>
+                            <select id="accountType" name="accountType" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary ripple">
+                                <option value="basic">基础账号</option>
+                                <option value="premium">高级账号</option>
+                                <option value="enterprise">企业账号</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">咨询内容</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary ripple" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white py-2 px-4 rounded-md ripple card-transition">
+                            发送咨询
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-gray-400 py-10">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 text-white mb-2">
+                        <i class="fa fa-key text-primary"></i>
+                        <span class="font-semibold">账号服务</span>
+                    </div>
+                    <p class="text-sm">专业的账号服务提供商</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white card-transition ripple">
+                        <i class="fa fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:text-white card-transition ripple">
+                        <i class="fa fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:text-white card-transition ripple">
+                        <i class="fa fa-envelope text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm">
+                <p>&copy; 2023 账号服务. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 成功提示弹窗 -->
+    <div id="successModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden fade-in">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa fa-check text-2xl text-green-500"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">发送成功</h3>
+                <p class="text-gray-600 mb-6">我们会尽快回复您的咨询，请留意邮箱通知。</p>
+                <button id="closeModal" class="bg-primary hover:bg-primary/90 text-white px-6 py-2 rounded-md ripple card-transition">
+                    确定
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuToggle.addEventListener('click', function(e) {
+            createRipple(e);
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 点击波纹效果
+        function createRipple(event) {
+            // 检查元素是否有ripple类
+            if (!event.target.classList.contains('ripple')) return;
+            
+            const x = event.clientX - event.target.getBoundingClientRect().left;
+            const y = event.clientY - event.target.getBoundingClientRect().top;
+            
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple-effect');
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            
+            // 根据元素大小设置波纹大小
+            const size = Math.max(event.target.offsetWidth, event.target.offsetHeight);
+            ripple.style.width = `${size}px`;
+            ripple.style.height = `${size}px`;
+            
+            event.target.appendChild(ripple);
+            
+            // 动画结束后移除波纹元素
+            setTimeout(() => {
+                ripple.remove();
+            }, 500);
+        }
+        
+        // 为所有带ripple类的元素添加点击事件
+        document.querySelectorAll('.ripple').forEach(element => {
+            element.addEventListener('click', createRipple);
+        });
+        
+        // 表单提交处理
+        const consultForm = document.getElementById('consultForm');
+        const successModal = document.getElementById('successModal');
+        const closeModal = document.getElementById('closeModal');
+        
+        consultForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 模拟表单提交
+            setTimeout(() => {
+                successModal.classList.remove('hidden');
+                consultForm.reset();
+            }, 500);
+        });
+        
+        closeModal.addEventListener('click', function(e) {
+            createRipple(e);
+            successModal.classList.add('hidden');
+        });
+        
+        // 点击模态框外部关闭
+        successModal.addEventListener('click', function(e) {
+            if (e.target === successModal) {
+                successModal.classList.add('hidden');
+            }
+        });
+        
+        // 滚动时导航栏效果
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.add('py-4');
+                header.classList.remove('py-2');
+            }
+        });
+        
+        // 元素进入视口时的动画
+        const fadeElements = document.querySelectorAll('section > div > h2');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
